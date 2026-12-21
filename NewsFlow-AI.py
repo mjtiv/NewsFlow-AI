@@ -34,7 +34,8 @@ import shutil
 # Stage 2. Merge Results
 # Stage 3. AI Reduction
 # Stage 4. Article Retrieval and Summarization
-# Stage 5. GUI Visualization of Results with Clicking Exploration
+# Stage 5. Automated Execution Directory Cleanup
+# Stage 6. GUI Visualization of Results with Clicking Exploration
 
 ###################################################################
 ###################################################################
@@ -796,7 +797,7 @@ def main():
 
     summary_workers = 10
 
-    cleanup_mode = False
+    cleanup_mode = True
     resume_directory = None
 
     show_gui = True
@@ -966,33 +967,20 @@ def main():
     print("\nArticles collected:", len(article_list))
 
     #########################################################
-    ############ STAGE 5 GUI Visualization ##################
+    ################ STAGE 5 Cleanup ########################
+    #########################################################
+
+    if cleanup_mode:
+
+        cleanup_run_directory(run_directory)
+
+    #########################################################
+    ############ STAGE 6 GUI Visualization ##################
     #########################################################
 
     if show_gui:
 
         display_article_gui(article_list)
-
-    #########################################################
-    ################ STAGE 6 Cleanup ########################
-    #########################################################
-
-    if cleanup_mode:
-
-        if (
-            article_list
-            and all(
-                article.get("status") == "completed"
-                for article in article_list
-            )
-        ):
-
-            cleanup_run_directory(run_directory)
-
-        else:
-
-            print("Incomplete run. Preserving directory.")
-
 
     print("\nDone Running Program")
 
