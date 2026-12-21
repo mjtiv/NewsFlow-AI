@@ -808,7 +808,7 @@ NewsFlow-AI/
 ├── Images/
 │   ├── Example_Output_Folder.png
 │   ├── Example_Program_Output_I.png
-│   ├── FlowDiagram_AI_Process.png
+│   ├── FlowDiagram_AI_Process_FULL_Process.png
 │   └── Running_BASH_Double_Click.png
 ├── .gitignore
 ├── LICENSE
