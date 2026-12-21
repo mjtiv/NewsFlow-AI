@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
 
+#!/usr/bin/env python3
+
+# NewsFlow-AI
+# Author: M. Joseph Tomlinson IV, Ph.D., M.S.
+# Initial Public Release: December 2026
+# License: MIT
+
+__version__ = "1.0.0"
 
 import multiprocessing
 import os
@@ -658,7 +666,7 @@ def display_article_gui(article_list):
 
     # Initialize GUI window
     root = tk.Tk()
-    root.title("AI Daily News Briefing")
+    root.title(f"NewsFlow-AI v{__version__} | Daily News Briefing")
     root.geometry("1100x800")
     root.minsize(700, 400)
 
