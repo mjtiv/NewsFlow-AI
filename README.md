@@ -159,13 +159,38 @@ operations.
 The completed results are collected in their original
 ranked order and saved to a combined JSON checkpoint.
 
-### Stage 5 — Interactive GUI Visualization
+### Stage 5 — Automated Workspace Cleanup
+
+Automated workspace cleanup is enabled by default
+to minimize unnecessary retention of retrieved
+third-party content.
+
+After article processing and result collection are
+completed, the application removes the timestamped
+execution directory before launching the graphical
+user interface.
+
+Cleanup occurs regardless of individual article
+summarization failures, provided Stage 5 is reached.
+
+The final article metadata and summaries remain
+available in memory for graphical visualization.
+
+Users can disable automated cleanup to preserve
+intermediate files and checkpoints for debugging,
+benchmarking, and potential re-execution.
+
+Unexpected program termination before Stage 5 may
+leave execution directories that require manual removal.
+
+### Stage 6 — Interactive GUI Visualization
 
 The final ranked news briefing is displayed in a
 standalone Tkinter graphical user interface.
 
 The interface includes:
 
+- Application name and version number
 - Ranked news headlines
 - Source attribution
 - AI-generated article summaries
@@ -175,17 +200,9 @@ The interface includes:
 Clicking a headline opens the original article in the
 user's default web browser.
 
-### Stage 6 — Optional Workspace Cleanup
-
-After the graphical interface is closed, the application
-can optionally remove the execution directory.
-
-Automatic cleanup is performed only when the collected
-article list is nonempty and every article is marked
-as successfully completed.
-
-Incomplete runs are preserved for troubleshooting
-and potential re-execution.
+The graphical interface operates independently of
+the execution directory, allowing temporary files
+to be removed before visualization.
 
 ---
 
@@ -345,7 +362,8 @@ a publisher-specific article extraction engine.
 Each new execution automatically creates an isolated
 directory using the current date and time.
 
-Example:
+The following example demonstrates retained execution
+directories when automated cleanup is disabled:
 
 ```text
 runs/
@@ -359,12 +377,32 @@ Timestamped execution directories provide:
 - Reduced risk of stale checkpoint reuse
 - Reduced filename collisions
 - Intermediate result inspection
-- Historical execution records
+- Historical execution records when cleanup is disabled
 - Debugging and benchmarking support
 - Simplified workspace cleanup
 
 All generated files are stored within the corresponding
 execution directory.
+
+By default, automated cleanup is enabled:
+
+```python
+cleanup_mode = True
+```
+
+The timestamped execution directory is automatically
+deleted before the graphical interface is launched.
+
+To retain execution directories, intermediate files,
+and checkpoints for debugging or benchmarking, set:
+
+```python
+cleanup_mode = False
+```
+
+Unexpected program termination before the cleanup
+stage may leave temporary execution directories
+that require manual removal.
 
 ---
 
@@ -410,7 +448,8 @@ the currently selected article indices, headlines,
 and hyperlinks before reuse.
 
 Individual article checkpoints are retained for inspection
-and future recovery enhancements.
+and future recovery enhancements when automated cleanup
+is disabled.
 
 ---
 
@@ -571,7 +610,7 @@ rerun_summarization = True
 
 summary_workers = 10
 
-cleanup_mode = False
+cleanup_mode = True
 resume_directory = None
 
 show_gui = True
@@ -583,7 +622,7 @@ show_gui = True
 | `rerun_reduce` | Force global AI ranking and reduction |
 | `rerun_summarization` | Force article retrieval and summarization |
 | `summary_workers` | Maximum number of concurrent article workers |
-| `cleanup_mode` | Delete the execution directory after successful completion |
+| `cleanup_mode` | Delete the execution directory before GUI visualization |
 | `resume_directory` | Specify an existing execution directory |
 | `show_gui` | Enable or disable graphical visualization |
 
@@ -633,8 +672,7 @@ resume_directory = None
 
 ## Automated Cleanup Mode
 
-To automatically remove generated execution files
-after successful processing, enable:
+Automated cleanup is enabled by default:
 
 ```python
 cleanup_mode = True
@@ -644,22 +682,26 @@ The cleanup function is restricted to individual
 directories directly beneath the application's
 `runs/` directory.
 
-Cleanup occurs after the graphical interface
-is closed, or after processing when GUI
-visualization is disabled.
+Cleanup occurs after article processing and before
+graphical interface visualization, regardless of
+individual article summarization failures.
 
-Incomplete article-processing runs are preserved.
+When cleanup is enabled, the entire execution
+directory is removed, including its checkpoints,
+retrieved article content, and generated files.
 
-When cleanup is enabled, the entire successful
-execution directory is removed, including its
-checkpoints and generated summaries.
+The final article summaries and metadata remain
+available in memory for graphical visualization.
 
 For development, benchmarking, or troubleshooting,
-use:
+automated cleanup can be disabled:
 
 ```python
 cleanup_mode = False
 ```
+
+Unexpected program termination before Stage 5 may
+leave execution directories that require manual removal.
 
 ---
 
