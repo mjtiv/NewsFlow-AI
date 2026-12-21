@@ -13,7 +13,7 @@ Rather than relying on a single autonomous AI agent to execute an entire workflo
 ## System Architecture
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/mjtiv/NewsFlow-AI/main/Images/FlowDiagram_AI_Process.png" alt="NewsFlow-AI System Architecture" width="500" />
+  <img src="https://raw.githubusercontent.com/mjtiv/NewsFlow-AI/main/Images/FlowDiagram_AI_FULL_Process.png" alt="NewsFlow-AI System Architecture" width="500" />
 </p>
 
 The architecture draws inspiration from parallel computing, high-performance computing (HPC), and map-reduce computational frameworks.
